@@ -105,5 +105,11 @@ jobs:
           done
 
           # PR CI verifies aarch64-linux/darwin too; the build above was x86_64-linux only
+          # gh pr checks exits 1 with "no checks reported" before check runs register; poll until they do
+          for _ in $(seq 1 12); do
+            count="$(gh api "repos/$GITHUB_REPOSITORY/commits/$sha/check-runs" --jq '.total_count' || true)"
+            [ "${count:-0}" -gt 0 ] && break
+            sleep 5
+          done
           gh pr checks "$branch" --watch --fail-fast
           gh pr merge "$branch" --merge
