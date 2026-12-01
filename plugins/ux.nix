@@ -59,7 +59,9 @@
         progress.display.progress_icon = [ "moon" ];
         notification.window = {
           relative = "editor";
-          winblend = 0;
+          # 100 = transparent bg (fidget default); 0 paints a solid box that
+          # flashes over the buffer on every LSP attach
+          winblend = 100;
           border = "none";
         };
       };
