@@ -112,13 +112,25 @@ in
 
   autoCmd = [
     {
-      desc = "Fire FileType for command-line files (Neovim 0.12 skips it)";
+      desc = "Mark buffers whose FileType fired natively";
+      event = [ "FileType" ];
+      callback =
+        # lua
+        mkRaw ''
+          function(args)
+            vim.b[args.buf]._nvix_ft_native = true
+          end
+        '';
+    }
+    {
+      desc = "Fire FileType only if Neovim skipped it (command-line edge cases)";
       event = [ "BufEnter" ];
       callback =
         # lua
         mkRaw ''
           function(args)
             if vim.b[args.buf]._nvix_ft_fired then return end
+            if vim.b[args.buf]._nvix_ft_native then return end
             if vim.bo[args.buf].filetype == "" then return end
             vim.b[args.buf]._nvix_ft_fired = true
             vim.api.nvim_exec_autocmds("FileType", { buffer = args.buf })
