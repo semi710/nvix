@@ -39,7 +39,7 @@ in
       enable = true;
       # Multicursor clear lives on <M-l> (common/mappings.nix); native CTRL-L
       # default map stays shadowed by window-right navigation
-      settings.no_mappings = true;
+      settings.no_mappings = 1;
       keymaps = [
         {
           key = "<C-h>";
