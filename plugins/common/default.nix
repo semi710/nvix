@@ -144,7 +144,7 @@ in
         # lua
         mkRaw ''
           function()
-            vim.highlight.on_yank()
+            vim.hl.on_yank()
           end
         '';
     }
@@ -239,6 +239,21 @@ in
       '';
     }
 
+    {
+      desc = "Trim trailing whitespace and blank lines at EOF on write";
+      event = [ "BufWritePre" ];
+      pattern = [ "*" ];
+      callback =
+        # lua
+        mkRaw ''
+          function()
+            local save = vim.fn.winsaveview()
+            vim.cmd([[keeppatterns %s/\s\+$//e]])
+            vim.cmd([[keeppatterns %s/\n\{2,}\%$/\r/e]])
+            vim.fn.winrestview(save)
+          end
+        '';
+    }
     {
       desc = "Close the popup-menu automatically";
       event = [

@@ -60,6 +60,32 @@ in
     ];
     lualine_x = [
       {
+        # replaces fidget.nvim; vim.lsp.status() is native since Neovim 0.11
+        __unkeyed =
+          # lua
+          mkRaw ''
+            function()
+              local msg = vim.lsp.status()
+              if msg and msg.content and not msg.done and msg.content:find("%S") then
+                return msg.content
+              end
+              return ""
+            end
+          '';
+        color = {
+          bg = "none";
+          fg = "#ff9e64";
+        };
+        cond =
+          # lua
+          mkRaw ''
+            function()
+              local msg = vim.lsp.status()
+              return msg and msg.content and not msg.done and msg.content:find("%S") ~= nil
+            end
+          '';
+      }
+      {
         color = {
           fg = "#ff9e64";
         };

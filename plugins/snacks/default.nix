@@ -45,6 +45,8 @@ in
         style = "minimal";
         top_down = false;
       };
+      # replaces dressing.nvim
+      input.enabled = true;
     };
   };
 

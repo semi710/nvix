@@ -22,6 +22,8 @@ in
     in
     {
       enabled = true;
+      # replaces dressing.nvim vim.ui.select
+      ui_select = true;
       layout.preset = "ivy";
       layouts.vscode.layout.width = 0.7;
       actions.pick_win = mkRaw ''

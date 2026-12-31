@@ -1,19 +1,12 @@
 { pkgs, config, ... }:
 let
-  inherit (config.nvix.mkKey) mkKeymap;
+  inherit (config.nvix.mkKey) mkKeymap mkKeymapWithOpts;
 in
 {
   extraPlugins = with pkgs.vimPlugins; [
     stay-centered-nvim
     mini-icons
-    vim-startuptime
   ];
-  extraConfigVim = ''
-    let g:startuptime_exe_path = v:progpath
-    let s:packdir = split(&packpath, ',')[0]
-    let s:rtpdir = split(&runtimepath, ',')[0]
-    let g:startuptime_exe_args = ['--headless', '--cmd', 'set packpath^=' . s:packdir, '--cmd', 'set rtp^=' . s:rtpdir]
-  '';
   plugins = {
     # Must have plugins to have a decent flow of work
     cord = {
@@ -42,20 +35,38 @@ in
       };
     };
     direnv.enable = true;
-    gx.enable = true;
-    comment = {
+    tmux-navigator = {
       enable = true;
-      settings = {
-        toggler.line = "<leader>/";
-        opleader.line = "<leader>/";
-      };
+      # Multicursor clear lives on <M-l> (common/mappings.nix); native CTRL-L
+      # default map stays shadowed by window-right navigation
+      settings.no_mappings = true;
+      keymaps = [
+        {
+          key = "<C-h>";
+          action = "left";
+        }
+        {
+          key = "<C-j>";
+          action = "down";
+        }
+        {
+          key = "<C-k>";
+          action = "up";
+        }
+        {
+          key = "<C-l>";
+          action = "right";
+        }
+        {
+          key = "<C-\\>";
+          action = "previous";
+        }
+      ];
     };
-    tmux-navigator.enable = true;
     smart-splits.enable = true;
     web-devicons.enable = true;
     nvim-surround.enable = true;
     nvim-autopairs.enable = true;
-    trim.enable = true;
     lz-n.enable = true;
     flash = {
       enable = true;
@@ -63,7 +74,6 @@ in
         modes.char.enabled = false;
       };
     };
-    visual-multi.enable = true;
     which-key = {
       enable = true;
       settings.spec = config.wKeyList;
@@ -117,7 +127,17 @@ in
   };
   keymaps = [
     (mkKeymap "n" "<leader>vt" "<cmd>:lua require('flash').treesitter()<cr>" "Select Treesitter Node")
-    (mkKeymap "n" "<leader>ut" ":TrimToggle<cr>" "Toggle Trim")
+    # gc/gcc are runtime default mappings, not builtin operators; remap=true resolves them
+    (mkKeymapWithOpts "n" "<leader>/" "gcc" "Toggle comment line" {
+      desc = "Toggle comment line";
+      silent = true;
+      remap = true;
+    })
+    (mkKeymapWithOpts "v" "<leader>/" "gc" "Toggle comment" {
+      desc = "Toggle comment";
+      silent = true;
+      remap = true;
+    })
     (mkKeymap "v" "<leader>us" ":CodeSnap<cr>" "SnapShot the selected code")
   ];
 }

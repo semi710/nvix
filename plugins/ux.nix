@@ -44,27 +44,6 @@
         };
       };
     };
-    dressing = {
-      enable = true;
-      settings.input.mappings.n = {
-        "q" = "Close";
-        "k" = "HistoryPrev";
-        "j" = "HistoryNext";
-      };
-    };
     lastplace.enable = true;
-    fidget = {
-      enable = true;
-      settings = {
-        progress.display.progress_icon = [ "moon" ];
-        notification.window = {
-          relative = "editor";
-          # 100 = transparent bg (fidget default); 0 paints a solid box that
-          # flashes over the buffer on every LSP attach
-          winblend = 100;
-          border = "none";
-        };
-      };
-    };
   };
 }

@@ -4,13 +4,12 @@ let
 in
 {
   plugins = {
-    luasnip.enable = true;
     blink-cmp = {
       enable = true;
       settings = {
         # Use Lua implementation to avoid pre-built binary download issues
         fuzzy.implementation = "lua";
-        snippets.preset = "luasnip";
+        snippets.preset = "default";
 
         completion.menu.border = "rounded";
         # Don't preselect the first item; <C-j>/<C-n> picks index 1 on first press.
