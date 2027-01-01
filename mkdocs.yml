@@ -11,8 +11,8 @@ docs_dir: docs
 theme:
   name: material
   font:
-    text: Sora
-    code: JetBrains Mono
+    text: IBM Plex Mono
+    code: IBM Plex Mono
   icon:
     logo: material/omega
     repo: fontawesome/brands/github
@@ -30,8 +30,8 @@ theme:
     - content.tabs.link
   palette:
     - scheme: slate
-      primary: deep purple
-      accent: deep orange
+      primary: "#05CE91"
+      accent: "#FF9D00"
 
 nav:
   - Home: index.md
@@ -42,9 +42,10 @@ nav:
   - Plugins: plugins.md
   - Keymaps: keymaps.md
   - Real-world usage: real-world.md
-  - Memory:
-      - Context: memory/context.md
-      - Decisions: memory/decisions.md
+  - Design decisions: memory/decisions.md
+
+exclude_docs: |
+  memory/context.md
 
 markdown_extensions:
   - admonition
@@ -82,4 +83,4 @@ extra:
       link: https://github.com/semi710/ndots
   generator: false
 
-copyright: "Made with <span style=\"color: #ff6e40\">&hearts;</span> by Nikhil · <a href=\"https://semi.sh\">semi.sh</a>"
+copyright: "Made with <span style=\"color: #05CE91\">&hearts;</span> by Nikhil · <a href=\"https://semi.sh\">semi.sh</a>"

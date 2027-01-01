@@ -60,8 +60,10 @@ implementation (avoids pre-built binary issues).
 ## git
 
 - **gitsigns** - git signs, hunks navigation, blame, staging
-- **diffview** - git diff viewer
-- **git-conflict** - merge conflict resolution UI
+- **diffbandit** - three-pane diff viewer (connector gutter, editable right
+  pane, 3-way merge resolver, git log/branch/stash/reflog browsers, commit
+  panel, lockfile smart diff); lazy-loads on `:DiffBandit` /
+  `:DiffBanditLaunch`. Replaced diffview + git-conflict.
 
 ## treesitter
 
