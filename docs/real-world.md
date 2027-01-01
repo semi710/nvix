@@ -1,14 +1,11 @@
-# Real-world usage
+# Choose a variant per host
 
-See [ndots](https://ndots.semi.sh) <a href="https://github.com/semi710/ndots" target="_blank">:fontawesome-brands-github:</a> for a complete NixOS + nix-darwin configuration that consumes nvix.
-
-## How ndots uses nvix
-
-ndots adds nvix as a flake input and wraps it in a Home Manager module
-with an `nvix.variant` option:
+Follow [Usage](usage.md) to pass `inputs` to Home Manager. Instead of
+adding a fixed package, save this shared module as `nvix.nix` next to
+your Home Manager configuration. The module defines `nvix.variant` locally.
 
 ```nix
-# modules/home/editor/nvix/default.nix
+{ config, inputs, lib, pkgs, ... }:
 {
   options.nvix.variant = lib.mkOption {
     type = lib.types.enum [ "bare" "core" "full" ];
@@ -16,32 +13,24 @@ with an `nvix.variant` option:
   };
 
   config = let
-    nvix = flake.inputs.nvix.packages.${pkgs.system}.${config.nvix.variant};
+    nvix = inputs.nvix.packages.${pkgs.system}.${config.nvix.variant};
   in {
     home.sessionVariables.EDITOR = "nvim";
-    home.packages = [
-      (nvix.extend {
-        config = {
-          vimAlias = true;
-          colorschemes = import ./colorschemes.nix { inherit lib; };
-        };
-      })
-    ];
+    home.packages = [ nvix ];
   };
 }
 ```
 
-### Per-host variant selection
+## Use the module
 
-| Host | Variant | Why |
-|------|---------|-----|
-| mach | `full` | Personal laptop - needs LaTeX |
-| jp-mbp | `full` | MacBook Pro - needs LaTeX |
-| semi | `core` | Workstation - no LaTeX needed |
-| dsd | `core` | Work desktop - no LaTeX needed |
-| virt-* | `core` | VMs - daily driver |
-| iso | `bare` | Installer ISO - minimal, fast boot |
+For a machine where you edit LaTeX documents, add this to the user's configuration:
 
-Each user config sets `nvix.variant = "...";` and the module handles the
-rest. The `.extend` call layers custom colorschemes and `vimAlias` on
-top.
+```nix
+{
+  imports = [ ./nvix.nix ];
+  nvix.variant = "full";
+}
+```
+
+Omit `nvix.variant` to use `core`, or set it to `"bare"` for quick edits
+and code review. Import the module only once per configuration.

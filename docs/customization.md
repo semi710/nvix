@@ -8,7 +8,7 @@ method lets you layer changes on top of any variant without forking.
 ## Extend a variant
 
 ```nix
-{ pkgs, inputs, ... }:
+{ pkgs, inputs, lib, ... }:
 let
   nvix = inputs.nvix.packages.${pkgs.system}.core;
 in
@@ -17,12 +17,13 @@ in
     (nvix.extend {
       config = {
         vimAlias = true;
+        colorschemes.kanagawa.enable = lib.mkForce false;
         colorschemes.tokyonight = {
-          enable = true;
+          enable = lib.mkForce true;
           settings.style = "night";
         };
         # Disable a plugin
-        plugins.leetcode.enable = false;
+        plugins.leetcode.enable = lib.mkForce false;
       };
     })
   ];
@@ -36,7 +37,7 @@ When nvix sets a value and you need to replace it entirely:
 ```nix
 nvix.extend {
   config.colorschemes.kanagawa.enable = lib.mkForce false;
-  config.colorschemes.catppuccin.enable = true;
+  config.colorschemes.catppuccin.enable = lib.mkForce true;
 }
 ```
 
@@ -72,16 +73,15 @@ Default is `true`. The kanagawa colorscheme respects this.
 
 ## Build your own variant
 
-Import the individual plugin modules you want:
+In a Home Manager configuration that already imports the Nixvim module,
+include `common` for shared options and keymap helpers:
 
 ```nix
-{ inputs, pkgs, ... }:
-let
-  nixvim = inputs.nixvim;
-in
+{ inputs, ... }:
 {
   programs.nixvim = {
     enable = true;
+    extraSpecialArgs.inputs = inputs.nvix.inputs;
     imports = with inputs.nvix.nvixPlugins; [
       common
       buffer
@@ -97,26 +97,28 @@ in
 }
 ```
 
-## Cherry-pick a single plugin
+## Add Snacks and its shared settings
 
 ```nix
 { inputs, ... }: {
   programs.nixvim = {
     enable = true;
-    imports = [ inputs.nvix.nvixPlugins.snacks ];
+    extraSpecialArgs.inputs = inputs.nvix.inputs;
+    imports = with inputs.nvix.nvixPlugins; [ common snacks ];
   };
 }
 ```
 
 ## How `.extend` works
 
-Every nvix package is a `makeNixvimWithModule` result. Nixvim's `.extend`
+Each variant exposes Nixvim's `.extend` method. The
 method merges a new module into the existing config and produces a new
 wrapped binary. You can chain multiple `.extend` calls:
 
 ```nix
-nvix.extend { config.vimAlias = true; }
-   .extend { config.plugins.leetcode.enable = false; }
+(nvix.extend { config.vimAlias = true; }).extend {
+  config.plugins.leetcode.enable = lib.mkForce false;
+}
 ```
 
 ## Custom colorschemes
@@ -128,26 +130,9 @@ disabled. To switch:
 nvix.extend {
   config = {
     colorschemes.kanagawa.enable = lib.mkForce false;
-    colorschemes.catppuccin.enable = true;
+    colorschemes.catppuccin.enable = lib.mkForce true;
   };
 }
 ```
 
-## How ndots customizes nvix
-
-ndots [extends nvix](https://github.com/semi710/ndots) with:
-
-```nix
-nvix.extend {
-  config = {
-    vimAlias = true;
-    plugins.codesnap.settings.snapshot_config.watermark = {
-      font_family = "CaskaydiaCove Nerd Font";
-    };
-    colorschemes = import ./colorschemes.nix { inherit lib; };
-  };
-}
-```
-
-Where `colorschemes.nix` disables catppuccin and overrides base colors to
-pure black (`#000000`).
+See the [per-host example](real-world.md) to share settings across machines.

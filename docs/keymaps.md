@@ -96,8 +96,10 @@ Visual `p` pastes without overwriting clipboard.
 | `<leader>gu` | n | Undo stage hunk |
 | `<leader>gp` | n, v | Preview hunk inline |
 | `<leader>gP` | n | Preview hunk (popup) |
-| `<leader>gdd` | n | Diffview open |
-| `<leader>gdh` | n | Diffview file history |
+| `<leader>gdd` | n | DiffBandit: working tree diff |
+| `<leader>gdc` | n | DiffBandit: current file diff |
+| `<leader>gdh` | n | DiffBandit: current file history |
+| `<leader>gC` | n | DiffBandit: resolve merge conflicts |
 | `<leader>gk` | n | Blame line (full) |
 | `<leader>gK` | n | Blame file |
 | `<leader>gb` | n | Toggle line blame |

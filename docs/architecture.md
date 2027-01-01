@@ -16,7 +16,7 @@ nvix/
 │   ├── snacks/               # Snacks.nvim sub-modules
 │   ├── blink-cmp.nix         # Completion
 │   ├── buffer.nix            # Bufferline + harpoon
-│   ├── git.nix               # Gitsigns + diffview + git-conflict
+│   ├── git.nix               # Gitsigns + DiffBandit
 │   ├── treesitter.nix        # Treesitter + context + mini.ai
 │   ├── noice.nix             # UI replacement
 │   ├── ux.nix                # Colorizer, dressing, fidget, windows
@@ -31,8 +31,8 @@ nvix/
 
 ## Auto-discovery
 
-`plugins/default.nix` scans `plugins/` and exports every `.nix` file and
-subdirectory as `flake.nvixPlugins.<name>`:
+`plugins/default.nix` exports top-level plugin files and directories with
+a `default.nix` as `flake.nvixPlugins.<name>`. It skips itself:
 
 ```nix
 # plugins/default.nix (simplified)

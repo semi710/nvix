@@ -1,23 +1,22 @@
 # Variants
 
-nvix exports three pre-built Neovim binaries. Each is a `nixvim` package
+nvix exports three Neovim variants. Each is a `nixvim` package
 assembled from plugin modules.
 
 ---
 
 ## `bare`
 
-Lean variant for reviewing AI-made changes (diffs, hunks, lazygit) and quick
+Lean variant for reviewing Git changes (diffs, hunks, lazygit) and quick
 edits on servers or ISOs. No LSP, completion, bufferline or image support.
 
-Ships both `nvim` and an `ai-nvim` bin alias (nixvim only supports
-fixed vi/vim aliases), so it can sit next to other variants in
-`home.packages`.
+`bare` provides both `nvim` and `ai-nvim`. Install only one variant in
+`home.packages` to avoid collisions on `bin/nvim`. Use `nix run` to try another.
 
 | Module | What it does |
 |--------|-------------|
 | `common` | Options, keymaps, clipboard (OSC52 over SSH), icons, colorscheme, which-key, flash, comment, surround, autopairs, lz-n |
-| `git` | Gitsigns, diffview, git-conflict |
+| `git` | Gitsigns and DiffBandit for diffs, file history and merge conflicts |
 | `snacks` | Snacks.nvim: lazygit float (`<leader>gg`), picker, dashboard, notifier, bigfile - image support off, `git` + `lazygit` bundled, ruby provider disabled (works standalone on a fresh machine) |
 | `treesitter` | Syntax highlighting (33 curated grammars, regex fallback), context, mini.ai |
 

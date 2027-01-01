@@ -39,39 +39,40 @@ A **modular** Neovim configuration powered by
 
 ## Quick start
 
+With Nix and flakes enabled, choose one command. The first run may build dependencies.
+
 ```bash
-nix run github:semi710/nvix#bare    # minimal / AI diff review
-nix run github:semi710/nvix#core    # daily driver
-nix run github:semi710/nvix#full    # everything (+ LaTeX)
+nix run github:semi710/nvix#bare    # Quick edits and Git review
+nix run github:semi710/nvix#core    # Development with completion and LSP
+nix run github:semi710/nvix#full    # Core plus LaTeX
 ```
 
 ## As a flake input
 
-```nix
-{
-  inputs.nvix.url = "github:semi710/nvix";
+Add `inputs.nvix.url = "github:semi710/nvix";` to `flake.nix`.
+In a Home Manager module that receives `inputs` through `extraSpecialArgs`:
 
+```nix
+{ inputs, pkgs, ... }:
+{
   home.packages = [ inputs.nvix.packages.${pkgs.system}.core ];
 }
 ```
 
 ## Customize
 
+To customize the package in `home.packages`, replace the list entry with:
+
 ```nix
-inputs.nvix.packages.${pkgs.system}.core.extend {
+(inputs.nvix.packages.${pkgs.system}.core.extend {
   config = {
     vimAlias = true;
-    colorschemes.catppuccin.enable = true;
-    plugins.leetcode.enable = false;
+    plugins.leetcode.enable = pkgs.lib.mkForce false;
   };
-}
+})
 ```
 
-Or cherry-pick individual plugins:
-
-```nix
-imports = [ inputs.nvix.nvixPlugins.snacks inputs.nvix.nvixPlugins.git ];
-```
+To reuse individual modules, follow the [Nixvim setup](docs/usage.md).
 
 See the [docs](https://nvix.semi.sh) for full customization, plugin
 reference, and keymaps.
@@ -80,7 +81,7 @@ reference, and keymaps.
 
 ## Related
 
-- **[ndots](https://github.com/semi710/ndots)** - NixOS config using nvix (5 hosts, per-host variant selection)
+- **[Home Manager example](docs/real-world.md)** - Select a variant per host
 - **[nix-wire](https://github.com/semi710/nix-wire)** - Flake auto-wiring library
 - **[utils](https://github.com/semi710/utils)** - Utility scripts flake
 - **[Nixvim](https://github.com/nix-community/nixvim)** - The foundation nvix is built on
